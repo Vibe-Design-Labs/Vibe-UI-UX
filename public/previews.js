@@ -9,7 +9,7 @@ import effectRegistry from './effect-registry.js';
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;};
 export {rendererIds};
 export function mountPreview(stage,item,params={}){stage.replaceChildren();const type=item.preview?.template_id;const cleaners=[];const animations=[];const timers=[];const time=fn=>{const timer=setTimeout(fn,params.feedback_delay_ms??0);timers.push(timer);};const animate=(node,frames,options)=>{if(motionAllowed())animations.push(node.animate(frames,{fill:'both',...options}));};
- const card=()=>{const c=el('div','preview-card');c.append(el('div','demo-icon','↗'),el('h4','',t('cardTitle')),el('p','',t('cardBody')),el('div','demo-line'),el('div','demo-line short'));c.style.setProperty('--duration',(params.duration_ms??240)+'ms');c.style.setProperty('--lift',motionAllowed()?(params.lift_px??6)+'px':'0px');return c;};
+ const card=()=>{const c=el('div','preview-card');c.append(el('div','demo-icon','•'),el('h4','',t('cardTitle')),el('p','',t('cardBody')),el('div','demo-line'),el('div','demo-line short'));c.style.setProperty('--duration',(params.duration_ms??240)+'ms');c.style.setProperty('--lift',motionAllowed()?(params.lift_px??6)+'px':'0px');return c;};
  if(sceneFamilies[type])return mountDedicatedScene(stage,item,params);
  if(componentTemplates.includes(type)){
   const spec=validateComponentSpec({schema:'intentkit.component',schema_version:1,template_id:type,params,contract:effectRegistry[type],labels:{title:t('cardTitle'),body:t('cardBody'),button:t('start'),rows:[t('tab1'),t('tab2'),t('tab3')]}});

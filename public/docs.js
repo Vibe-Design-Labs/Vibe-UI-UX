@@ -1,10 +1,10 @@
 import {setupLanguage,locale,t} from './i18n.js';
 const releaseGuides={
- 'zh-CN':['从表达开始','在工作台点击任意「本地试试」示例，检查可编辑的意图理解，试验真实效果并调整参数，最后复制 Agent 描述或导出方案 JSON。示例无需密钥，连接后也不调用模型。','阅读中文使用流程 ↗','README.md'],
- en:['Start with an intention','In the studio, select a local example, review and edit the understanding, try the real preview and tune parameters, then copy the Agent brief or export compilation JSON. Local examples need no key and never call a model, even when connected.','Read the English guide ↗','README.en.md'],
- ja:['意図から始める','スタジオでローカル例を選び、理解した内容を修正し、プレビューとパラメーターを確認して Agent 向け説明やコンパイル JSON を出力します。例はキー不要で、接続後もモデルを使いません。','日本語ガイドを読む ↗','README.ja.md'],
- ko:['의도부터 시작하기','작업대에서 로컬 예시를 선택하고 이해 결과를 수정한 뒤 실제 미리보기와 값을 확인하세요. Agent 설명을 복사하거나 컴파일 JSON을 내보낼 수 있습니다. 예시는 키 없이 실행되며 연결 후에도 모델을 호출하지 않습니다.','한국어 사용 안내 ↗','README.ko.md'],
- de:['Mit einer Absicht anfangen','Wähle im Studio ein lokales Beispiel, prüfe und bearbeite das Verständnis, teste die Vorschau und passe Werte an. Danach die Agent-Beschreibung kopieren oder Kompilierungs-JSON exportieren. Beispiele brauchen keinen Key und bleiben auch verbunden lokal.','Deutsche Anleitung lesen ↗','README.de.md']
+ 'zh-CN':['从表达开始','在工作台点击任意「本地试试」示例，检查可编辑的意图理解，试验真实效果并调整参数，最后复制 Agent 描述或导出方案 JSON。示例无需密钥，连接后也不调用模型。','阅读中文使用流程','README.md'],
+ en:['Start with an intention','In the studio, select a local example, review and edit the understanding, try the real preview and tune parameters, then copy the Agent brief or export compilation JSON. Local examples need no key and never call a model, even when connected.','Read the English guide','README.en.md'],
+ ja:['意図から始める','スタジオでローカル例を選び、理解した内容を修正し、プレビューとパラメーターを確認して Agent 向け説明やコンパイル JSON を出力します。例はキー不要で、接続後もモデルを使いません。','日本語ガイドを読む','README.ja.md'],
+ ko:['의도부터 시작하기','작업대에서 로컬 예시를 선택하고 이해 결과를 수정한 뒤 실제 미리보기와 값을 확인하세요. Agent 설명을 복사하거나 컴파일 JSON을 내보낼 수 있습니다. 예시는 키 없이 실행되며 연결 후에도 모델을 호출하지 않습니다.','한국어 사용 안내','README.ko.md'],
+ de:['Mit einer Absicht anfangen','Wähle im Studio ein lokales Beispiel, prüfe und bearbeite das Verständnis, teste die Vorschau und passe Werte an. Danach die Agent-Beschreibung kopieren oder Kompilierungs-JSON exportieren. Beispiele brauchen keinen Key und bleiben auch verbunden lokal.','Deutsche Anleitung lesen','README.de.md']
 };
 const texts={
  'zh-CN':['开发与维护','静态官网、参数化演示、可搜索词库与 TokenDance BYOK。应用源码采用 MIT 许可；字体采用 OFL 1.1。公开仓库为 Vibe-Design-Labs/Vibe-UI-UX。','本地运行','需要 Node.js 20+；内容校验需要 Python 3。无需安装 npm 依赖，也无需模型密钥启动。','更新一条内容','将 skills/ui-ux-content-maintainer/SKILL.md 交给你选择的 AI。读完 README 和内容契约后，在 content/items/ 增加一个 JSON；已有模板不需要改页面代码。新增模板同时更新 previews/registry.json 与 public/previews.js。','质量与翻译状态','界面支持五种语言；词条正文为中英文草稿。日文、韩文、德文正文明确回退到英文。结构校验不代表事实与译文已完成人工审校。正式发布内容前请审校并运行严格检查。','TokenDance 与隐私','配置密钥并点击「查找效果」或「理解并生成方案」才调用模型。浏览、调参数、导出不调用模型。密钥仅在当前页面内存。GitHub Pages 版从浏览器直连固定 TokenDance 地址；本地服务版经当前服务器转发。不写数据库、不记录请求正文。TokenDance 收取调用费用，请只在可信实例输入密钥。','部署方式','运行 npm run build:pages，将 dist/pages/ 发布到 GitHub Pages。访客自带密钥，浏览器直连 TokenDance，无需配置 GitHub Secret。项目已包含 Pages 工作流，fork 后启用 Pages 的 GitHub Actions 来源并运行工作流。'],

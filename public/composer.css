@@ -1,0 +1,79 @@
+.compose-main{max-width:1160px;margin:auto;padding:32px clamp(14px,4vw,48px) 48px}
+.compose-main h1{margin:0;font-size:clamp(30px,5vw,48px)}
+.compose-main h2{margin:0;font-size:1.15rem}
+.compose-main h3{margin:0;font-size:1.55rem}
+.compose-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,340px);gap:18px;align-items:start;margin-top:24px}
+.compose-bar,.compose-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.compose-bar{padding:14px 16px}.compose-bar h2{margin-inline-end:auto}
+.compose-sidebar{display:grid;gap:16px;min-width:0}
+.compose-panel{padding:16px}.compose-panel h2{margin-bottom:12px}
+.compose-actions{margin-top:8px}.compose-actions input,.compose-actions select{flex:1;min-width:0}
+.compose-main button,.compose-main input:not([type=checkbox],[type=range]),.compose-main select{font:inherit;color:inherit;background:#fffbef;border:1px solid #9b8c69;border-radius:8px;padding:7px 10px}
+.compose-main button{cursor:pointer}.compose-main button:disabled{opacity:.55;cursor:default}
+.compose-main :focus-visible{outline:2px solid #a54029;outline-offset:3px}
+.compose-effect{border-top:1px solid #d7cbb1;padding:10px 0}
+.compose-effect label{display:flex;align-items:center;gap:8px}
+.compose-effect select{margin-inline-start:auto;max-width:46%}
+.compose-effect .compose-param{display:grid;grid-template-columns:1fr auto;margin-top:9px;font-size:.86rem}
+.compose-param input{grid-column:1/-1;width:100%;accent-color:#526047}
+.compose-stage{position:relative;isolation:isolate;display:grid;place-items:center;min-height:400px;padding:24px 14px;margin:0 auto;background:#e7e8d9;overflow:hidden}
+.compose-stage[data-size=mobile]{width:min(100%,360px);min-height:480px}
+.compose-pattern{position:absolute;inset:-30px;display:grid;grid-template-columns:repeat(6,1fr);gap:4px;align-items:center;overflow:hidden;text-align:center;color:#32442a20;font:700 clamp(18px,4vw,42px)/1.1 sans-serif;letter-spacing:.06em}
+.compose-pattern span:nth-child(3n){transform:translateX(-20%)}
+[data-pattern] .compose-pattern span:hover{color:#32442a85;text-shadow:0 0 var(--pattern-shadow) var(--pattern-color)}
+.compose-card{position:relative;width:min(100%,360px);perspective:1100px;transition:transform var(--lift-time,0ms) ease-out}
+[data-lift=card] .compose-card:is(:focus-within,[data-touch]){transform:translateY(calc(-1 * var(--lift)))}
+[data-lift=button] #flip:not([hidden]):is(:focus-visible,[data-pressed]){transform:translateY(calc(-1 * var(--lift)))}
+.compose-flipper{display:grid;transform-style:preserve-3d;transition:transform var(--flip-time,0ms) cubic-bezier(.4,0,.2,1)}
+[data-flipped] .compose-flipper{transform:rotateX(180deg)}
+.compose-face{grid-area:1/1;backface-visibility:hidden;border-radius:16px;background:#fffaf0;color:#253025;padding:14px;box-shadow:0 10px 30px #172c2330}
+.compose-face p{margin:8px 0}.compose-reverse{transform:rotateX(180deg);display:grid;align-content:center;background:#253b31;color:#fffaf0}
+.compose-picture{height:145px;margin-bottom:12px;border-radius:9px;overflow:hidden;position:relative;background:radial-gradient(circle at 76% 28%,#ffc557 0 9%,transparent 9.5%),linear-gradient(#90ced2,#ffcf9d);filter:saturate(var(--rest-saturation,1));transition:filter var(--image-time,0ms)}
+.compose-picture::before,.compose-picture::after{content:"";position:absolute;inset:0;background:#456c58;clip-path:polygon(0 78%,26% 26%,45% 55%,60% 36%,100% 86%,100% 100%,0 100%)}
+.compose-picture::after{background:#ae6346;clip-path:polygon(0 91%,28% 75%,48% 83%,77% 61%,100% 81%,100% 100%,0 100%)}
+[data-image=card] .compose-card:is(:focus-within,[data-touch]) .compose-picture,[data-image=picture] .compose-card:is(:focus-within,[data-touch]) .compose-picture{filter:saturate(1)}
+.compose-card-button{position:relative;display:block;margin:12px auto 0;transition:transform var(--lift-time,0ms);touch-action:manipulation}
+.compose-card-button[hidden]{display:none}
+.compose-hint,#status{font-size:.88rem;margin:10px 16px;color:#514a3a}
+.compose-panel .compose-hint,.compose-panel #status{margin-inline:0}
+#status:empty{display:none}
+@media(hover:hover){
+ [data-lift=card] .compose-card:hover{transform:translateY(calc(-1 * var(--lift)))}
+ [data-lift=button] #flip:not([hidden]):hover{transform:translateY(calc(-1 * var(--lift)))}
+ [data-image=card] .compose-card:hover .compose-picture,[data-image=picture] .compose-picture:hover{filter:saturate(1)}
+}
+@media(max-width:740px){.compose-layout{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){
+ .compose-stage *{transition:none!important}
+ .compose-stage .compose-card,.compose-stage #flip,.compose-stage .compose-flipper,.compose-stage .compose-reverse{transform:none!important}
+ .compose-stage .compose-face[aria-hidden=true]{visibility:hidden}
+}
+
+.compose-pair.is-comparing{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px}
+.compose-pane{min-width:0}
+.compose-main .compose-pane-label{margin:0 0 6px;font-size:.9rem}
+.compose-main #compare[aria-pressed=true]{background:#526047;color:#fffaf0}
+.is-comparing .compose-stage{padding-inline:8px}
+.is-comparing .compose-face{overflow-wrap:anywhere}
+.is-comparing .compose-card-button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#baseline-stage .compose-card-button{opacity:1;cursor:default}
+
+/* The iOS app supplies the toolbar and leaves the canvas interactive. */
+.cool-composer.compose-embedded{background:transparent}
+.compose-embedded .site-header,
+.compose-embedded .compose-main > .page-heading,
+.compose-embedded .compose-sidebar,
+.compose-embedded .compose-bar,
+.compose-embedded .compose-hint{display:none}
+.cool-composer.compose-embedded .compose-main{padding:4px 16px 20px}
+.compose-embedded .compose-layout{display:block;margin-top:0}
+.cool-composer.compose-embedded .compose-preview{background:transparent;border:0;box-shadow:none;overflow:visible}
+.compose-embedded .compose-pair.is-comparing{gap:10px;padding:0}
+.compose-embedded .compose-stage{width:100%;min-height:390px;border-radius:18px}
+.compose-embedded .compose-pane-label{font-weight:600}
+.compose-embedded .compose-card-button{min-height:44px}
+.compose-embedded .is-comparing .compose-stage{padding-inline:9px}
+.compose-embedded .is-comparing .compose-face{padding:10px}
+.compose-embedded .is-comparing .compose-face h3{font-size:1.2rem}
+.compose-embedded .is-comparing .compose-face p{font-size:.875rem}
+.compose-embedded .is-comparing .compose-picture{height:112px}

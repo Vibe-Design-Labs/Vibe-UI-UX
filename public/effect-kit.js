@@ -103,7 +103,7 @@ export function mountEffect(host,spec,options={}){
  let target;
  if(spec.template_id==='slide-fade-list'){target=node('div','ik-effect-stack');for(const text of labels.rows){const row=node('div','ik-effect-row');row.append(node('i',''),node('span','',text));target.append(row);}}
  else if(['press-feedback','ripple'].includes(spec.template_id)){target=node('button','ik-effect-button',labels.button);target.type='button';}
- else{target=node('button','ik-effect-card');target.type='button';target.append(node('span','ik-card-icon','↗'),node('span','ik-card-title',labels.title),node('span','ik-card-body',labels.body),node('span','ik-card-line'),node('span','ik-card-line short'));}
+ else{target=node('button','ik-effect-card');target.type='button';target.append(node('span','ik-card-icon','•'),node('span','ik-card-title',labels.title),node('span','ik-card-body',labels.body),node('span','ik-card-line'),node('span','ik-card-line short'));}
  shell.append(target);host.append(shell);const controller=attachEffect(target,spec,options);
  const dispose=controller.dispose;controller.dispose=()=>{dispose();shell.remove();};return controller;
 }

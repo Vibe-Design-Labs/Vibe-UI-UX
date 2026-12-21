@@ -1200,6 +1200,76 @@
           "default": 24
         }
       }
+    },
+    "perspective-panel-flip": {
+      "version": 1,
+      "params": {
+        "duration_ms": {
+          "type": "number",
+          "min": 0,
+          "max": 1600,
+          "default": 800
+        },
+        "tilt_deg": {
+          "type": "number",
+          "min": 0,
+          "max": 8,
+          "default": 2.5,
+          "step": 0.5
+        }
+      }
+    },
+    "tiled-text-hover": {
+      "version": 1,
+      "params": {
+        "duration_ms": {
+          "type": "number",
+          "min": 0,
+          "max": 1200,
+          "default": 300
+        },
+        "shadow_px": {
+          "type": "number",
+          "min": 0,
+          "max": 40,
+          "default": 20
+        }
+      }
+    },
+    "image-color-reveal": {
+      "version": 1,
+      "params": {
+        "duration_ms": {
+          "type": "number",
+          "min": 0,
+          "max": 1400,
+          "default": 450
+        },
+        "saturation": {
+          "type": "number",
+          "min": 0,
+          "max": 1,
+          "default": 0.5,
+          "step": 0.01
+        }
+      }
+    },
+    "inverting-arrow-row": {
+      "version": 1,
+      "params": {
+        "duration_ms": {
+          "type": "number",
+          "min": 0,
+          "max": 1200,
+          "default": 200
+        },
+        "distance_px": {
+          "type": "number",
+          "min": 0,
+          "max": 24,
+          "default": 8
+        }
+      }
     }
   }
 }

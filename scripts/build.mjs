@@ -8,6 +8,24 @@ import {assertPreviewCoverage} from '../public/preview-capabilities.js';
 import {componentTemplates} from '../public/effect-contract.js';
 import {validateCommunityCase} from '../public/community-core.js';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+// Keep authored UI labels, icons and examples free of arrow glyphs.
+const arrowGlyph = /[\u2190-\u21ff\u27a0-\u27bf\u27f0-\u27ff\u2900-\u297f\u2b00-\u2b11\u2b30-\u2b4c\u{1f800}-\u{1f8ff}]/u;
+function decodeGlyphs(source) {
+  return source.replace(/&#(?:x([\da-f]+)|(\d+));|\\u(?:\{([\da-f]+)\}|([\da-f]{4}))/gi,
+    (match, hex, decimal, escapedLong, escapedShort) => {
+      const code = decimal ? Number(decimal) : parseInt(hex ?? escapedLong ?? escapedShort,16);
+      return code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    });
+}
+for (const folder of ['public','content']) {
+  for (const file of await readdir(path.join(root,folder),{recursive:true})) {
+    if (!/\.(?:html|css|js|json|svg)$/.test(file)) continue;
+    const source = await readFile(path.join(root,folder,file),'utf8');
+    if (arrowGlyph.test(decodeGlyphs(source)) || /&(?:[a-z]*arr|[a-z]*arrow);/i.test(source)) {
+      throw new Error('Remove the UI arrow glyph in '+folder+'/'+file);
+    }
+  }
+}
 await mkdir(path.join(root,'dist/client'),{recursive:true});await mkdir(path.join(root,'dist/server'),{recursive:true});
 await cp(path.join(root,'public'),path.join(root,'dist/client'),{recursive:true});
 const framePolicy=(await readFile(path.join(root,'public/generation-policy.js'),'utf8')).replace(/export /g,'');
@@ -18,10 +36,14 @@ const metadata=JSON.parse(await readFile(path.join(root,'package.json'),'utf8'))
 if(!/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*)){4}$/.test(metadata.intentkitVersion))throw new Error('intentkitVersion must have five integer segments');
 await writeFile(path.join(root,'dist/client/version.json'),JSON.stringify({version:metadata.intentkitVersion,package_version:metadata.version})+'\n');
 await writeFile(path.join(root,'dist/client/leaf-cursor.svg'),leafMarkup()+'\n');
-for(const name of ['index.html','studio.html','docs.html','authorize.html','effect-example.html','community.html','generated-frame.html','connection-check.html']){
+for(const name of ['index.html','studio.html', 'composer.html', 'inspiration.html','docs.html','authorize.html','effect-example.html','community.html','generated-frame.html','connection-check.html']){
  const file=path.join(root,'dist/client',name);const html=await readFile(file,'utf8');
  await writeFile(file,html.replaceAll('__PROJECT_VERSION__',metadata.intentkitVersion).replace(/((?:src|href)="\.\/[^"?]+\.(?:js|css|woff2|zip))"/g,'$1?v='+metadata.intentkitVersion+'"'));
 }
+// The homepage and the standalone gallery share the same card and filter markup.
+const discoveryPage=await readFile(path.join(root,'dist/client/inspiration.html'),'utf8');
+const discoveryFeed=discoveryPage.match(/<!-- discovery-feed:start -->([\s\S]+?)<!-- discovery-feed:end -->/)?.[1];
+if(!discoveryFeed)throw new Error('Missing inspiration feed');
 // All modules and font URLs share a release namespace, including nested imports.
 for(const name of await readdir(path.join(root,'dist/client'))){
  const file=path.join(root,'dist/client',name);
@@ -59,6 +81,19 @@ for(const recipe of compiler.recipes){
  for(const locale of ['zh-CN','en','ja','ko','de'])if(!recipe.locales[locale]?.name||!recipe.locales[locale]?.reason||!['draft','reviewed'].includes(recipe.locales[locale]?.review_status)||!compiler.strings[locale])throw new Error('Missing compiler locale or review status: '+locale);
 }
 await writeFile(path.join(root,'dist/client/compiler.json'),JSON.stringify(compiler));
+// The homepage reports inventory from the same validated data shipped to the studio.
+const previews = items.filter(item => item.preview).length;
+const metrics = {
+  ITEMS:items.length,
+  PREVIEWS:previews,
+  COVERAGE:items.length ? Math.round(100 * previews / items.length) : 0,
+  RECIPES:compiler.recipes.length
+};
+const homePath = path.join(root,'dist/client/index.html');
+const home = await readFile(homePath,'utf8');
+await writeFile(homePath,home.replace('<!-- discovery-feed -->',() => discoveryFeed).replace('aria-labelledby="catalog-metrics-title" hidden','aria-labelledby="catalog-metrics-title"')
+  .replace(/__METRIC_([A-Z]+)__/g,(_,key) => String(metrics[key])));
+
 await writeFile(path.join(root,'dist/server/compiler-data.js'),'export default '+JSON.stringify(compiler)+';\n');
 for(const name of ['compiler-core.js','compiler-schema.js','generated-core.js','model-response.js','model-audit.js','generation-policy.js','generation-stream.js','usage-check.js'])await cp(path.join(root,'public',name),path.join(root,'dist/server',name));
 const files={};async function walk(dir,prefix=''){for(const name of await readdir(dir)){const filename=path.join(dir,name),key=prefix+'/'+name;if((await stat(filename)).isDirectory())await walk(filename,key);else files[key]=(await readFile(filename)).toString('base64');}}

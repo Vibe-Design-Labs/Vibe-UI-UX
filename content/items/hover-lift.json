@@ -22,7 +22,8 @@
         "浮起来",
         "悬浮",
         "卡片",
-        "轻盈"
+        "轻盈",
+        "MiMo 卡片上浮"
       ],
       "description": "悬停时向上位移，离开后返回。用于提示可交互性，不改变布局占位。",
       "use_when": [
@@ -73,6 +74,13 @@
       "note": "概念或实现参考，未复制外部正文与组件代码。",
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/transform",
       "license": "not-applicable",
+      "reuse_permission": "not-applicable"
+    },
+    {
+      "type": "reference",
+      "note": "MiMo 首页中同一交互机制的参考案例，不新增近义词条；具体视觉组合见 docs/contributions/xiaomi-mimo.md。",
+      "url": "https://mimo.xiaomi.com/",
+      "license": "unknown",
       "reuse_permission": "not-applicable"
     }
   ]

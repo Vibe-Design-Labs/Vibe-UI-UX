@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>组合工作台 · IntentKit</title>
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./composer.css">
+<script type="module" src="./composer.js"></script>
+<link rel="stylesheet" href="./space.css"></head>
+<body class="studio-body cool-composer">
+<header class="site-header"><a class="brand" href="./">IntentKit<span class="brand-cn">意译</span></a><a href="./studio.html" data-word="back">单效果工作台</a></header>
+<main class="compose-main">
+  <div class="page-heading">
+    <h1 data-word="title">组合工作台</h1>
+    <p data-word="intro">在同一张卡片上叠加效果，拖动参数即时查看变化。</p>
+  </div>
+  <div class="compose-layout">
+    <section class="panel compose-preview" aria-labelledby="preview-title">
+      <div class="compose-bar">
+        <h2 id="preview-title" data-word="preview">实时预览</h2>
+        <label><span class="sr-only" data-word="size">预览尺寸</span><select id="size"><option value="desktop" data-word="desktop">桌面</option><option value="mobile" data-word="mobile">手机</option></select></label>
+        <button id="compare" aria-pressed="false" aria-controls="preview-pair" data-word="compare">并排对比</button>
+        <button id="reset-preview" data-word="reset">复位</button>
+      </div>
+      <div id="preview-pair" class="compose-pair">
+        <section id="baseline" class="compose-pane" aria-labelledby="before-label" hidden>
+          <h3 id="before-label" class="compose-pane-label" data-word="before">组合前</h3>
+          <div id="baseline-stage" class="compose-stage">
+            <article class="compose-card">
+              <div class="compose-face">
+                <div class="compose-picture" aria-hidden="true"></div>
+                <h3 data-word="sample">山野手记</h3>
+                <p data-word="sampleBody">走进山间，看看光线如何改变色彩。</p>
+              </div>
+              <button class="compose-card-button" type="button" disabled data-word="flip">查看背面</button>
+            </article>
+          </div>
+        </section>
+        <section class="compose-pane" aria-labelledby="after-label">
+          <h3 id="after-label" class="compose-pane-label" data-word="after" hidden>组合后</h3>
+          <div id="stage" class="compose-stage">
+        <div class="compose-pattern" aria-hidden="true"></div>
+        <article id="sample" class="compose-card">
+          <div class="compose-flipper">
+            <div id="front" class="compose-face">
+              <div class="compose-picture" aria-hidden="true"></div>
+              <h3 data-word="sample">山野手记</h3>
+              <p data-word="sampleBody">走进山间，看看光线如何改变色彩。</p>
+            </div>
+            <div id="reverse" class="compose-face compose-reverse" aria-hidden="true">
+              <h3 data-word="details">路线详情</h3>
+              <p data-word="detailsBody">沿山脊往西走，日落前抵达观景台。</p>
+            </div>
+          </div>
+          <button id="flip" class="compose-card-button" aria-expanded="false" aria-controls="reverse"></button>
+        </article>
+      </div>
+        </section>
+      </div>
+      <p class="compose-hint" data-word="hint">悬停、聚焦或轻触卡片体验效果，点按钮查看背面。</p>
+    </section>
+    <div class="compose-sidebar">
+      <section class="panel compose-panel" aria-labelledby="effects-title">
+        <h2 id="effects-title" data-word="effects">效果与参数</h2>
+        <div id="effects"></div>
+      </section>
+      <section class="panel compose-panel" aria-labelledby="plans-title">
+        <h2 id="plans-title" data-word="plans">本地方案</h2>
+        <form id="save"><label for="name" data-word="name">方案名称</label><div class="compose-actions"><input id="name" required maxlength="60"><button type="submit" data-word="save">保存</button></div></form>
+        <div class="compose-actions"><select id="saved" aria-labelledby="plans-title"></select><button id="load" data-word="load">打开</button></div>
+        <div class="compose-actions"><button id="import-plan" type="button" data-word="importPlan">导入方案</button><button id="export-plan" type="button" data-word="exportPlan">导出当前方案</button></div>
+        <input id="preset-file" type="file" accept=".json,application/json" hidden>
+        <p id="status" role="status"></p>
+        <p class="compose-hint" data-word="storage">方案保存在当前浏览器，同名保存会更新已有方案。无需登录或 API。</p>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>

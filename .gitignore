@@ -8,3 +8,5 @@ dist/
 __pycache__/
 *.tar
 *.tar.gz
+ios/.build/
+xcuserdata/

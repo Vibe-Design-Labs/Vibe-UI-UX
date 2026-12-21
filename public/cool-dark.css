@@ -1,0 +1,199 @@
+/* Shared dark shell. Effect samples can use their own palettes. */
+html:has(body.cool-dark){background:#111318;color-scheme:dark}
+body.cool-dark{
+  --paper:#111318;
+  --white:#191d26;
+  --ink:#edf1f8;
+  --deep:#131722;
+  --muted:#adb8cc;
+  --line:#343b4a;
+  --red:#b8caff;
+  --moss:#b3c6ff;
+  --ochre:#bdc8dc;
+  --lime:#dce6ff;
+  --dark-raised:#202632;
+  --dark-field:#141923;
+  --dark-selected:#293550;
+  --dark-action:#c1d1ff;
+  --dark-action-ink:#14203a;
+  --dark-control-border:#74829c;
+  --dark-focus:#c0d1ff;
+  --dark-link:#c1d1ff;
+  --home-rule:var(--line);
+}
+.cool-dark :is(a,button,input,select,textarea):focus-visible{outline-color:var(--dark-focus)}
+.cool-dark.cool-blue .site-header,.cool-dark.cool-home .site-footer{
+  background:#151820;color:var(--ink);border-color:var(--line);
+}
+.cool-dark .site-header nav a,.cool-dark .back-home,.cool-dark .header-actions>a:not(.small-cta){color:var(--muted)}
+.cool-dark .site-header nav a:hover,.cool-dark .header-actions>a:hover{color:var(--ink)}
+.cool-dark.cool-blue .site-header .small-cta,
+.cool-dark .cool-action.cool-primary,
+.cool-dark.cool-studio .connect-button{
+  background:var(--dark-action);color:var(--dark-action-ink);border-color:transparent;
+}
+.cool-dark .cool-action,.cool-dark #quick-open{
+  color:var(--ink);background:var(--dark-raised);border-color:var(--line);
+}
+.cool-dark .cool-action:hover{box-shadow:0 0 0 2px #96b9f34d}
+.cool-dark .language{color:var(--ink);background:transparent}
+.cool-dark.cool-home .hero{
+  background:linear-gradient(180deg,#12151d 0%,#161d2b 66%,#1b2536 100%);
+}
+.cool-dark .ice-scene{opacity:.35}
+.cool-dark .ice-horizon{
+  background:radial-gradient(ellipse at 75% 34%,#648ace99 0%,#28466f66 38%,transparent 68%);
+}
+.cool-dark .ice-fog{
+  background:linear-gradient(90deg,#12151d 5%,#12151db8 35%,transparent 78%),
+             linear-gradient(0deg,#1b2536 0%,#1b253680 42%,transparent 72%);
+}
+.cool-dark.cool-home .hero-copy h1>span.accent{color:#b6caff}
+.cool-dark.cool-home .hero-side :is(p,.quiet){color:var(--muted)}
+.cool-dark.cool-home .hero-console{
+  background:var(--white);border-color:var(--line);box-shadow:0 22px 55px #070b1360;
+}
+.cool-dark.cool-home .demo-side,.cool-dark.cool-home .translation-result,
+.cool-dark.cool-home :is(.effect-tab,.icon-button),.cool-dark .timeline-controls select{
+  background:var(--dark-field);color:var(--ink);border-color:var(--line);
+}
+.cool-dark.cool-home .effect-tab.active,.cool-dark .timeline-controls button{
+  background:var(--dark-selected);color:var(--lime);border-color:#7184ab;
+}
+.cool-dark .timeline-scene>div{border-color:#566e92}
+.cool-dark .timeline-tile{
+  color:#101f37;border-color:#a9c7f3;
+  background:linear-gradient(145deg,#d9e9ff,#9fbfe8 48%,#7099cf 49%,#c0d9fa);
+}
+.cool-dark.cool-home :is(.catalog-metrics,.home-discovery,.system-section.ice-chapter,.library-section.ice-chapter,.open-section){
+  background:var(--paper);color:var(--ink);
+}
+.cool-dark.cool-home :is(.catalog-metric,.process-step,.gallery-card){
+  background:var(--white);border-color:var(--line);color:var(--ink);
+}
+.cool-dark.cool-home .catalog-metric a,.cool-dark.cool-inspiration .inspiration-links a{color:var(--lime)}
+.cool-dark.cool-home .catalog-meter{background:#32415a}
+.cool-dark.cool-home .catalog-meter span{background:#a1c6ff}
+.cool-dark.cool-home .open-section .button.lime{background:var(--dark-action);color:var(--dark-action-ink)}
+.cool-dark .ambient-pause{color:var(--muted)}
+.cool-dark .quick-dialog{
+  background:var(--white);color:var(--ink);border-color:var(--line);box-shadow:0 22px 72px #070b13b3;
+}
+.cool-dark .quick-dialog::backdrop{background:#060a14b3}
+.cool-dark :is(.quick-heading button,#quick-query){
+  background:var(--dark-field);color:var(--ink);border-color:var(--line);
+}
+.cool-dark #quick-results li[aria-selected=true]{background:var(--dark-selected);color:var(--ink)}
+.cool-dark.cool-inspiration .inspiration-card{
+  background:var(--white);border-color:var(--line);box-shadow:none;
+}
+.cool-dark .inspiration-cover>span{background:#131722e8;color:#f3f7ff}
+.cool-dark :is(.discovery-controls input,.discovery-save){
+  background:var(--dark-field);color:var(--ink);border-color:var(--line);
+}
+.cool-dark :is(.discovery-save)[aria-pressed=true]{
+  background:var(--dark-selected);color:var(--lime);border-color:#7184ab;
+}
+.cool-dark:is(.cool-studio,.cool-composer) .panel{
+  background:var(--white);border-color:var(--line);box-shadow:0 8px 24px #070b1333;
+}
+.cool-dark.cool-studio .library-panel{background:#151923}
+.cool-dark.cool-studio .panel-top,.cool-dark.cool-composer .compose-bar{background:#1d2330}
+.cool-dark.cool-studio .preview-stage{background:#141a25}
+.cool-dark.cool-studio .studio-preview{
+  background-image:radial-gradient(#8eb2df2b .85px,transparent 1px);
+}
+.cool-dark.cool-studio :is(.search-box,.output-text,#intent,.model-routing-bar,.connection-dialog input),
+.cool-dark.cool-composer .compose-main :is(button,select,input:not([type=range],[type=checkbox])),
+.cool-dark.cool-studio :is(.item-list button,.filter-button,.intent-actions button,#replay,.export-actions button){
+  background:var(--dark-field);color:var(--ink);border-color:var(--line);
+}
+.cool-dark.cool-studio :is(.filter-button.active,.item-list button.active,.item-list button[aria-current=true]),
+.cool-dark.cool-composer .compose-main #compare[aria-pressed=true]{
+  background:var(--dark-selected);color:var(--lime);border-color:#7184ab;
+}
+.cool-dark.cool-studio :is(#generate,.export-actions .copy-button),
+.cool-dark.cool-composer .compose-main #save button{
+  background:var(--dark-action);color:var(--dark-action-ink);border-color:transparent;
+}
+.cool-dark.cool-studio .item-list button:hover:not(.active){background:#293246}
+.cool-dark.cool-studio .scene :is(.scene-caption,.scene-index,.scene-note){color:var(--muted)}
+.cool-dark.cool-composer .compose-stage{background:#161d2b}
+.cool-dark.cool-composer .compose-pattern{color:#accbff30}
+.cool-dark.cool-composer [data-pattern] .compose-pattern span:hover{color:#c4dcffb3}
+.cool-dark.cool-composer .compose-face{background:#222a3b;color:var(--ink)}
+.cool-dark.cool-composer .compose-reverse{background:#151b2a}
+.cool-dark.cool-blue input:is([type=range],[type=checkbox]){accent-color:#adcaff}
+/* Standalone interactive samples retain the artwork's light surface and readable text. */
+.cool-dark :is(.preview-card,.demo-ui,.demo-save){
+  background:#edf4fd;color:#172b45;color-scheme:light;
+}
+.cool-dark :is(.preview-card,.demo-ui,.demo-save) :is(h3,h4,p,summary){color:#233b57}
+.cool-dark.cool-studio .preview-stage .preview-card{background:#edf4fd}
+
+/* Hairlines separate surfaces. Interactive boundaries use a brighter stroke. */
+.cool-dark :is(#quick-open,#quick-query,.cool-action,.effect-tab,.icon-button,.timeline-controls select,
+  .discovery-controls input,.discovery-save){
+  border-color:var(--dark-control-border);
+}
+.cool-dark.cool-studio :is(.search-box,#intent,.param-control select,.filter-button,#replay,#find,
+  #compile,.export-actions button,.connection-dialog input),
+.cool-dark.cool-composer .compose-main :is(button,select,input:not([type=range],[type=checkbox])){
+  border-color:var(--dark-control-border);
+}
+.cool-dark.cool-studio .param-control select{
+  background:var(--dark-field);color:var(--ink);
+}
+.cool-dark :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+.cool-dark :is(.console-footer,.home-footer-links,.source-links) a{color:var(--dark-link)}
+.cool-dark .inspiration-cover>span{background:#131722;color:#edf1f8}
+.cool-dark .ice-scene{opacity:.25}
+.cool-dark.cool-home .catalog-meter{background:#45536d}
+.cool-dark.cool-home .catalog-meter span{background:#b7cbff}
+.cool-dark.cool-composer .compose-bar #compare[aria-pressed=true]{
+  background:var(--dark-selected);color:var(--lime);border-color:var(--dark-control-border);
+}
+.cool-dark #quick-query:focus{
+  outline:2px solid var(--dark-focus);outline-offset:3px;
+}
+
+/* Keep all site entry points comfortable on phone-sized viewports. */
+@media(max-width:740px){
+  .cool-studio .studio-header .header-actions{flex:1 1 100%;min-width:0;flex-wrap:wrap;gap:8px}
+  .cool-studio .studio-header{position:static}
+  .cool-studio .library-panel{height:clamp(310px,48svh,410px)}
+  .cool-studio .studio-version{display:none}
+  .cool-studio .studio-title{margin-bottom:14px}
+  .cool-studio .preview-stage{scroll-margin-top:12px}
+  .cool-composer .compose-layout{gap:12px}
+  .cool-composer .compose-stage[data-size=mobile]{min-height:380px}
+  .cool-composer .compose-pair.is-comparing .compose-picture{height:105px}
+  .cool-composer .compose-pair.is-comparing .compose-face{padding:10px}
+  .cool-composer .compose-pair.is-comparing .compose-face h3{font-size:1.1rem}
+  .cool-composer .compose-pair.is-comparing .compose-face p{font-size:.875rem}
+}
+@media(max-width:520px){
+  .cool-home :is(#quick-open,.language,.effect-tab,.timeline-controls button,.timeline-controls select,.demo-controls button){min-height:44px}
+  .cool-home :is(.hero-timeline,.demo-controls) input[type=range]{min-height:36px}
+  .cool-inspiration :is(.discovery-controls input,.discovery-save){min-height:44px}
+  .cool-inspiration .inspiration-links a{display:inline-flex;align-items:center;min-height:44px}
+  .cool-studio :is(.filter-button,.item-list button,.search-box,.intent-actions button,.header-actions select,.header-actions button){min-height:44px}
+  .cool-composer :is(.compose-bar button,.compose-bar select,.compose-actions button,.compose-actions input:not([type=file]),.compose-actions select){min-height:44px}
+  .cool-studio :is(.search-box input,#intent),.cool-inspiration .discovery-controls input,.cool-composer #name{font-size:16px}
+}
+@media(max-width:430px){
+  .cool-home .mini-gallery{grid-template-columns:minmax(0,1fr)}
+  .cool-home .mini-gallery .gallery-card{rotate:none;margin:0}
+}
+
+/* The native tab bar replaces cross-section links in compact site headers. */
+.intentkit-ios .studio-header :is(.back-home,.header-actions>a,#connect),
+.intentkit-ios .cool-inspiration .site-header,
+.intentkit-ios .cool-composer .site-header,
+.intentkit-ios .cool-composer:not(.compose-embedded) .compose-main > h1,
+.intentkit-ios .cool-studio :is(#generate,#model-routing-bar,#generated-helper,#generated-budget){display:none}
+.intentkit-ios .studio-header .header-actions{flex:0 1 auto;margin-left:auto}
+.intentkit-ios .cool-inspiration .inspiration-main{padding-top:20px}
+.intentkit-ios .cool-composer:not(.compose-embedded) .compose-main{padding-top:14px}
+.compose-native-editor .compose-panel:has(#save) > :is(.compose-actions,.compose-hint){display:none}
+.compose-native-editor .compose-panel:has(#save){order:-1}

@@ -61,7 +61,7 @@ const words={
  requestURL:['请求地址','Request URL','リクエスト先','요청 주소','Anfrageadresse'],
  responseURL:['浏览器报告的响应地址','Browser-reported response URL','ブラウザが報告した応答先','브라우저 응답 주소','Vom Browser gemeldete Antwortadresse'],
  copyDiagnostic:['复制调用诊断（不含密钥）','Copy diagnostics (without key)','診断情報をコピー（キーなし）','진단 복사(키 제외)','Diagnose ohne Schlüssel kopieren'],
- connectionCheck:['无密钥连接检查 ↗','Connection check without a key ↗','キー不要の接続確認 ↗','키 없이 연결 확인 ↗','Verbindung ohne Schlüssel prüfen ↗'],
+ connectionCheck:['无密钥连接检查','Connection check without a key','キー不要の接続確認','키 없이 연결 확인','Verbindung ohne Schlüssel prüfen'],
  usageCheck:['读取近期调用记录（不生成）','Read recent usage (no generation)','最近の記録を読む（生成なし）','최근 호출 기록 읽기(생성 없음)','Letzte Aufrufe lesen (ohne Generierung)'],
  usageScope:['需先连接密钥。主动读取该密钥所属账户最近24小时的最多20条记录，可能包括其他密钥的调用；按时间与模型核对。不会生成效果；复制报告不含账户、密钥名称或费用。','Connect a key first. On click, read up to 20 calls from its account over 24 hours, possibly including other keys. Compare time and model. No generation; copied report excludes account, key names and costs.','先にキーを接続。所属アカウントの24時間以内の最大20件を読みます。他のキーの記録も含む場合があります。時刻とモデルを照合。生成なし。コピーにはアカウント・キー名・料金を含めません。','키 연결 후 클릭하면 해당 계정의 최근24시간 최대20건을 읽습니다. 다른 키의 호출도 포함될 수 있습니다. 시간·모델을 대조하세요. 생성 없이 계정·키 이름·비용을 제외해 복사합니다.','Zuerst Schlüssel verbinden. Auf Klick bis zu 20 Aufrufe des Kontos aus 24 Stunden lesen, eventuell auch von anderen Schlüsseln. Zeit und Modell abgleichen. Keine Generierung; Konto, Schlüsselnamen und Kosten werden nicht kopiert.'],
  usageWorking:['正在读取记录…','Reading usage…','記録を読込中…','기록 읽는 중…','Aufrufe werden gelesen…'],

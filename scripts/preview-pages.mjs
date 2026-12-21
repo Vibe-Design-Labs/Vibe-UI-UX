@@ -4,7 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../dist/pages');
 const prefix = '/Vibe-UI-UX/';
-const types = {html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', woff2: 'font/woff2', svg: 'image/svg+xml', zip: 'application/zip'};
+const types = {html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8', json: 'application/json', woff2: 'font/woff2', webp: 'image/webp', jpg: 'image/jpeg', svg: 'image/svg+xml', zip: 'application/zip'};
 const server = createServer(async (request, response) => {
   if (!['GET', 'HEAD'].includes(request.method)) {response.writeHead(405); response.end(); return;}
   const url = new URL(request.url, 'http://localhost:4174');

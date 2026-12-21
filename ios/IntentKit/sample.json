@@ -1,0 +1,14 @@
+{
+  "format": "intentkit-composer",
+  "version": 1,
+  "name": "山野手记",
+  "plan": {
+    "size": "mobile",
+    "effects": {
+      "pattern": { "enabled": true, "target": "background", "shadow": 20, "color": "#607b43" },
+      "lift": { "enabled": true, "target": "card", "duration": 240, "distance": 8 },
+      "image": { "enabled": true, "target": "card", "duration": 450, "saturation": 0.5 },
+      "turn": { "enabled": true, "target": "card", "duration": 800 }
+    }
+  }
+}

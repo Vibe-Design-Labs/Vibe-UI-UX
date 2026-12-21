@@ -21,7 +21,8 @@
         "展开",
         "更多",
         "简单",
-        "不要复杂"
+        "不要复杂",
+        "MiMo 更多展开"
       ],
       "description": "先显示完成任务所需的主要信息，再允许用户主动展开次要信息。",
       "use_when": [
@@ -68,6 +69,13 @@
       "note": "概念或实现参考，未复制外部正文与组件代码。",
       "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/details",
       "license": "not-applicable",
+      "reuse_permission": "not-applicable"
+    },
+    {
+      "type": "reference",
+      "note": "MiMo 首页中同一交互机制的参考案例，不新增近义词条；具体视觉组合见 docs/contributions/xiaomi-mimo.md。",
+      "url": "https://mimo.xiaomi.com/",
+      "license": "unknown",
       "reuse_permission": "not-applicable"
     }
   ]

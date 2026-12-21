@@ -1,0 +1,49 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	objectVersion = 56;
+	objects = {
+		000000000000000000000046 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";};
+		000000000000000000000047 = {isa = PBXBuildFile; fileRef = 000000000000000000000046;};
+		000000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentKitApp.swift; sourceTree = "<group>";};
+		00000000000000000000001E = {isa = PBXBuildFile; fileRef = 000000000000000000000014;};
+		000000000000000000000015 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerPreset.swift; sourceTree = "<group>";};
+		00000000000000000000001F = {isa = PBXBuildFile; fileRef = 000000000000000000000015;};
+		000000000000000000000016 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComposerPreview.swift; sourceTree = "<group>";};
+		000000000000000000000020 = {isa = PBXBuildFile; fileRef = 000000000000000000000016;};
+		000000000000000000000017 = {isa = PBXFileReference; lastKnownFileType = text.json; path = sample.json; sourceTree = "<group>";};
+		000000000000000000000018 = {isa = PBXFileReference; lastKnownFileType = text.script.sh; path = "bundle-preview.sh"; sourceTree = "<group>";};
+		000000000000000000000028 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = IntentKit.app; sourceTree = BUILT_PRODUCTS_DIR;};
+		000000000000000000000001 = {isa = PBXProject; attributes = { TargetAttributes = { 000000000000000000000032 = { TestTargetID = 000000000000000000000005; }; }; }; buildConfigurationList = 00000000000000000000000A; compatibilityVersion = "Xcode 14.0"; developmentRegion = "zh-CN"; knownRegions = ("zh-CN", en, Base); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000005, 000000000000000000000032, );};
+		000000000000000000000002 = {isa = PBXGroup; children = (000000000000000000000003, 000000000000000000000018, 000000000000000000000033, 000000000000000000000044, 000000000000000000000004, ); sourceTree = "<group>";};
+		000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000014, 000000000000000000000015, 000000000000000000000016, 000000000000000000000017, 00000000000000000000003D, 000000000000000000000042, 000000000000000000000046, ); path = IntentKit; sourceTree = "<group>";};
+		000000000000000000000004 = {isa = PBXGroup; children = (000000000000000000000028, 000000000000000000000035, ); name = Products; sourceTree = "<group>";};
+		000000000000000000000005 = {isa = PBXNativeTarget; name = IntentKit; productName = IntentKit; productReference = 000000000000000000000028; productType = "com.apple.product-type.application"; buildPhases = (000000000000000000000006, 000000000000000000000007, 000000000000000000000008, ); buildConfigurationList = 00000000000000000000000B; buildRules = (); dependencies = ();};
+		000000000000000000000006 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (00000000000000000000001E, 00000000000000000000001F, 000000000000000000000020, 000000000000000000000043, ); runOnlyForDeploymentPostprocessing = 0;};
+		000000000000000000000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000045, 000000000000000000000047, ); runOnlyForDeploymentPostprocessing = 0;};
+		000000000000000000000008 = {isa = PBXShellScriptBuildPhase; name = "Bundle offline preview"; buildActionMask = 2147483647; files = (); inputPaths = ("$(SRCROOT)/bundle-preview.sh", "$(SRCROOT)/IntentKit/sample.json", "$(SRCROOT)/../public/styles.css", "$(SRCROOT)/../public/composer.css", "$(SRCROOT)/../public/space.css", "$(SRCROOT)/../public/mountain.jpg", "$(SRCROOT)/../public/favicon.svg", "$(SRCROOT)/../public/composer.html", "$(SRCROOT)/../public/composer.js", "$(SRCROOT)/../public/composer-plan.js", ); outputPaths = ("$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/styles.css", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/composer.css", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/space.css", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/mountain.jpg", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/favicon.svg", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/composer.html", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/composer.js", "$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/Preview/sample.json", ); runOnlyForDeploymentPostprocessing = 0; shellPath = /bin/sh; shellScript = "\"$SRCROOT/bundle-preview.sh\"\n";};
+		00000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000C, 00000000000000000000000D, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		00000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000E, 00000000000000000000000F, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		00000000000000000000000C = {isa = XCBuildConfiguration; name = Debug; buildSettings = { CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; };};
+		00000000000000000000000E = {isa = XCBuildConfiguration; name = Debug; buildSettings = { CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = org.vibedesignlabs.intentkit; PRODUCT_NAME = IntentKit; SWIFT_VERSION = 5.0; SWIFT_UPCOMING_FEATURE_BARE_SLASH_REGEX_LITERALS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "IntentKit"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_FILE = IntentKit/Info.plist; TARGETED_DEVICE_FAMILY = "1,2"; };};
+		00000000000000000000000D = {isa = XCBuildConfiguration; name = Release; buildSettings = { CLANG_ENABLE_MODULES = YES; SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 17.0; ENABLE_USER_SCRIPT_SANDBOXING = YES; SWIFT_COMPILATION_MODE = wholemodule; };};
+		00000000000000000000000F = {isa = XCBuildConfiguration; name = Release; buildSettings = { CODE_SIGN_STYLE = Automatic; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CURRENT_PROJECT_VERSION = 1; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = org.vibedesignlabs.intentkit; PRODUCT_NAME = IntentKit; SWIFT_VERSION = 5.0; SWIFT_UPCOMING_FEATURE_BARE_SLASH_REGEX_LITERALS = YES; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "IntentKit"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_FILE = IntentKit/Info.plist; TARGETED_DEVICE_FAMILY = "1,2"; };};
+		000000000000000000000032 = {isa = PBXNativeTarget; name = IntentKitUITests; productName = IntentKitUITests; productReference = 000000000000000000000035; productType = "com.apple.product-type.bundle.ui-testing"; buildPhases = (000000000000000000000037, ); buildConfigurationList = 000000000000000000000038; buildRules = (); dependencies = (00000000000000000000003B, );};
+		000000000000000000000033 = {isa = PBXGroup; children = (000000000000000000000034, ); path = IntentKitUITests; sourceTree = "<group>";};
+		000000000000000000000034 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewTests.swift; sourceTree = "<group>";};
+		000000000000000000000035 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = IntentKitUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR;};
+		000000000000000000000036 = {isa = PBXBuildFile; fileRef = 000000000000000000000034;};
+		000000000000000000000037 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000036, ); runOnlyForDeploymentPostprocessing = 0;};
+		000000000000000000000038 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000039, 00000000000000000000003A, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+		000000000000000000000039 = {isa = XCBuildConfiguration; name = Debug; buildSettings = { CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.vibedesignlabs.intentkit.uitests; PRODUCT_NAME = IntentKitUITests; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = IntentKit; };};
+		00000000000000000000003A = {isa = XCBuildConfiguration; name = Release; buildSettings = { CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; PRODUCT_BUNDLE_IDENTIFIER = org.vibedesignlabs.intentkit.uitests; PRODUCT_NAME = IntentKitUITests; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = IntentKit; };};
+		00000000000000000000003B = {isa = PBXTargetDependency; target = 000000000000000000000005; targetProxy = 00000000000000000000003C;};
+		00000000000000000000003C = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001; proxyType = 1; remoteGlobalIDString = 000000000000000000000005; remoteInfo = IntentKit;};
+		00000000000000000000003D = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";};
+		000000000000000000000042 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteBrowser.swift; sourceTree = "<group>";};
+		000000000000000000000043 = {isa = PBXBuildFile; fileRef = 000000000000000000000042;};
+		000000000000000000000044 = {isa = PBXFileReference; lastKnownFileType = folder; path = "../dist/pages"; sourceTree = "<group>";};
+		000000000000000000000045 = {isa = PBXBuildFile; fileRef = 000000000000000000000044;};
+	};
+	rootObject = 000000000000000000000001;
+}

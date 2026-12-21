@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "image-color-reveal",
+  "kind": "effect",
+  "domain": "ui",
+  "category": "motion",
+  "status": "draft",
+  "canonical_name": "Image Color Reveal",
+  "tags": [
+    "mimo",
+    "hover",
+    "interactive",
+    "image-color-reveal"
+  ],
+  "related_ids": [
+    "micro-interactions"
+  ],
+  "locales": {
+    "zh-CN": {
+      "review_status": "draft",
+      "name": "图片显色悬停",
+      "aliases": [
+        "图片去灰",
+        "图片显色",
+        "MiMo 图片显色"
+      ],
+      "description": "低饱和图片在悬停或聚焦时恢复鲜明颜色，同时浅色遮罩退去。",
+      "use_when": [
+        "用于具有明确交互反馈的展示内容。"
+      ],
+      "avoid_when": [
+        "不要仅靠悬停传达必要信息。"
+      ],
+      "prompt_template": "默认图片饱和度为 {saturation}，悬停、聚焦或点按时在 {duration_ms}ms 内恢复全彩并移除浅色遮罩，离开或失焦复原。减少动态效果时立即切换。"
+    },
+    "en": {
+      "review_status": "draft",
+      "name": "Image Color Reveal",
+      "aliases": [
+        "image color reveal"
+      ],
+      "description": "A muted image becomes fully saturated as its pale overlay clears.",
+      "use_when": [
+        "Use for presentation content with clear interaction feedback."
+      ],
+      "avoid_when": [
+        "Do not rely on hover alone for essential information."
+      ],
+      "prompt_template": "Start at saturation {saturation}; restore full color and clear a pale overlay over {duration_ms}ms on hover, focus or tap. Reset on leave or blur; switch immediately with reduced motion."
+    }
+  },
+  "preview": {
+    "template_id": "image-color-reveal",
+    "params": {
+      "duration_ms": 450,
+      "saturation": 0.5
+    }
+  },
+  "sources": [
+    {
+      "type": "original",
+      "note": "原创示例代码、说明与几何图形；不复制品牌素材。",
+      "url": null,
+      "license": "MIT",
+      "reuse_permission": "not-applicable"
+    },
+    {
+      "type": "reference",
+      "note": "参考 MiMo 首页公开交互与样式声明；未复制外部组件代码或正文，来源许可未核实。",
+      "url": "https://mimo.xiaomi.com/",
+      "license": "unknown",
+      "reuse_permission": "not-applicable"
+    }
+  ]
+}

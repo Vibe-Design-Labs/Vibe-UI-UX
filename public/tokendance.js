@@ -11,6 +11,7 @@ export const validVerifier = verifier => typeof verifier === 'string' && /^[a-zA
 
 export function applicationURL(pageURL) {
   const url = new URL('./', pageURL);
+  if (url.protocol === 'intentkit:' && url.host === 'site' && !url.username && !url.password) return 'app://intentkit';
   if (['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) return 'app://intentkit';
   if (url.protocol !== 'https:' || url.username || url.password) throw new Error('input');
   return url.href;

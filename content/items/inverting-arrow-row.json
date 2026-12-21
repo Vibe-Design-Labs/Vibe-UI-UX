@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "id": "inverting-arrow-row",
+  "kind": "effect",
+  "domain": "ui",
+  "category": "motion",
+  "status": "draft",
+  "canonical_name": "Inverting Row with Sliding Dot",
+  "tags": [
+    "mimo",
+    "hover",
+    "interactive",
+    "inverting-arrow-row"
+  ],
+  "related_ids": [
+    "micro-interactions"
+  ],
+  "locales": {
+    "zh-CN": {
+      "review_status": "draft",
+      "name": "列表反色与圆点滑动",
+      "aliases": [
+        "MiMo 列表悬停",
+        "列表黑白反色",
+        "圆点右移"
+      ],
+      "description": "整行悬停或聚焦时切换深色背景与浅色文字，右侧圆点同步向前移动。",
+      "use_when": [
+        "用于具有明确交互反馈的展示内容。"
+      ],
+      "avoid_when": [
+        "不要仅靠悬停传达必要信息。"
+      ],
+      "prompt_template": "悬停、聚焦或点按整行，在 {duration_ms}ms 内反转背景和文字颜色，圆点右移 {distance_px}px，退出时复原。减少动态效果时只切换颜色。"
+    },
+    "en": {
+      "review_status": "draft",
+      "name": "Inverting Row with Sliding Dot",
+      "aliases": [
+        "inverting arrow row"
+      ],
+      "description": "An entire editorial row inverts while its dot slides toward the destination.",
+      "use_when": [
+        "Use for presentation content with clear interaction feedback."
+      ],
+      "avoid_when": [
+        "Do not rely on hover alone for essential information."
+      ],
+      "prompt_template": "Invert the row colors over {duration_ms}ms on hover, focus or tap and shift its dot {distance_px}px right. Reset on exit; only switch colors with reduced motion."
+    }
+  },
+  "preview": {
+    "template_id": "inverting-arrow-row",
+    "params": {
+      "duration_ms": 200,
+      "distance_px": 8
+    }
+  },
+  "sources": [
+    {
+      "type": "original",
+      "note": "原创示例代码、说明与几何图形；不复制品牌素材。",
+      "url": null,
+      "license": "MIT",
+      "reuse_permission": "not-applicable"
+    },
+    {
+      "type": "reference",
+      "note": "参考 MiMo 首页公开交互与样式声明；未复制外部组件代码或正文，来源许可未核实。",
+      "url": "https://mimo.xiaomi.com/",
+      "license": "unknown",
+      "reuse_permission": "not-applicable"
+    }
+  ]
+}

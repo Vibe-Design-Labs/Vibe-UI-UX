@@ -6,7 +6,7 @@ export const componentWords={
  react:['React 组件','React component','React コンポーネント','React 컴포넌트','React-Komponente'],
  video:['视频工程（Remotion）','Video project (Remotion)','動画プロジェクト（Remotion）','영상 프로젝트 (Remotion)','Videoprojekt (Remotion)'],
  download:['下载代码包','Download code package','コードをダウンロード','코드 패키지 다운로드','Codepaket herunterladen'],
- open:['打开独立示例 ↗','Open standalone example ↗','独立デモを開く ↗','독립 예제 열기 ↗','Eigenständiges Beispiel öffnen ↗'],
+ open:['打开独立示例','Open standalone example','独立デモを開く','독립 예제 열기','Eigenständiges Beispiel öffnen'],
  unsupported:['此效果尚无独立组件实现，暂不提供代码导出。','This effect has no independent component implementation yet.','この効果の独立コンポーネントは未実装です。','이 효과의 독립 컴포넌트는 아직 없습니다.','Für diesen Effekt fehlt noch eine eigenständige Komponente.'],
  supported:['预览与导出复用同一实现，保留当前参数。','Preview and export share the implementation and current parameters.','プレビューと出力は同じ実装と現在の値を使います。','미리보기와 내보내기는 같은 구현과 현재 값을 사용합니다.','Vorschau und Export teilen Implementierung und aktuelle Parameter.'],
  conflict:['请先确认调参冲突，再导出代码。','Confirm parameter conflicts before exporting code.','値の競合を確認してから出力してください。','매개변수 충돌을 확인한 후 내보내세요.','Parameterkonflikte vor dem Export bestätigen.'],

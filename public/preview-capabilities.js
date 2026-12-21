@@ -1,5 +1,10 @@
 export const legacyRendererIds=["cursor-spotlight", "custom-cursor", "slide-fade-list", "hover-lift", "scale-fade", "skeleton-shimmer", "progress-fill", "tab-state", "press-feedback", "ripple", "ux-state-comparison", "focus-ring", "ux-disclosure", "ux-error", "ux-empty", "ux-validation"];
 export const sceneFamilies={
+  "perspective-panel-flip": "mimo",
+  "tiled-text-hover": "mimo",
+  "image-color-reveal": "mimo",
+  "inverting-arrow-row": "mimo",
+
   "organic-biophilic": "style",
   "glassmorphism": "style",
   "liquid-glass": "style",

@@ -5,7 +5,7 @@ import {createPointerLight,followAmount} from './pointer-light.js';
 
 const ns='http://www.w3.org/2000/svg';
 const shapes={
- arrow:{hotspot:[3,3],paths:['M3 3 20 11 12 13 9 21Z']},
+ arrow:{hotspot:[12,12],paths:['M12 5a7 7 0 1 0 0 14 7 7 0 0 0 0-14Z']},
  dot:{hotspot:[12,12],circle:[12,12,5]},
  ring:{hotspot:[12,12],circle:[12,12,8],outline:true},
  crosshair:{hotspot:[12,12],paths:['M12 3V8M12 16V21M3 12H8M16 12H21'],circle:[12,12,2],outline:true},
