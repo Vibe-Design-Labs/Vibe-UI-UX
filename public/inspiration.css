@@ -27,7 +27,7 @@
 .cool-inspiration .inspiration-card[hidden],.discovery-controls[hidden]{display:none}
 .cool-inspiration .inspiration-card:target{outline:2px solid #245596;outline-offset:3px}
 .cool-inspiration .inspiration-cover{min-height:0;aspect-ratio:1.62}
-.cool-inspiration :is(.cover-farewell,.cover-study,.cover-igloo){aspect-ratio:1.16}
+.cool-inspiration :is(.cover-study,.cover-igloo){aspect-ratio:1.16}
 .cover-anime{
   background:repeating-linear-gradient(145deg,#103052 0 10px,#22547e 10px 14px,#153b61 14px 36px);
 }
