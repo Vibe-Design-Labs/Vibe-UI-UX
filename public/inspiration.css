@@ -18,16 +18,15 @@
 .inspiration-main a:focus-visible{outline:2px solid #a54029;outline-offset:-3px}
 @media(max-width:610px){.inspiration-grid{grid-template-columns:1fr}}
 
-/* Keep the artwork first and let card height vary with each cover and note. */
-.cool-inspiration .inspiration-grid{display:block;columns:3 250px;column-gap:clamp(12px,2vw,22px)}
+/* Equal-width editorial grid keeps covers and captions aligned across cards. */
+.cool-inspiration .inspiration-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
 .cool-inspiration .inspiration-card{
-  display:inline-block;width:100%;margin:0 0 16px;break-inside:avoid;
+  display:inline-block;width:100%;margin:0;break-inside:avoid;
   scroll-margin-top:20px;
 }
 .cool-inspiration .inspiration-card[hidden],.discovery-controls[hidden]{display:none}
 .cool-inspiration .inspiration-card:target{outline:2px solid #245596;outline-offset:3px}
 .cool-inspiration .inspiration-cover{min-height:0;aspect-ratio:1.62}
-.cool-inspiration :is(.cover-study,.cover-igloo){aspect-ratio:1.16}
 .cover-anime{
   background:repeating-linear-gradient(145deg,#103052 0 10px,#22547e 10px 14px,#153b61 14px 36px);
 }
@@ -71,7 +70,7 @@
 #discovery-saved{margin:0;min-height:44px;white-space:nowrap}
 #discovery-status{flex-basis:100%;font-size:.86rem;color:var(--muted);margin:0}
 @media(max-width:560px){
-  .cool-inspiration .inspiration-grid{columns:1}
+  .cool-inspiration .inspiration-grid{grid-template-columns:1fr}
 }
 .inspiration-cover{
   position:relative;
@@ -106,4 +105,17 @@
 .inspiration-body>.inspiration-links a:hover{
   background:var(--dark-selected,#eaf2ff);
   border-color:currentColor;
+}
+
+/* Override the legacy multi-column rule with an equal-width grid on all browsers. */
+body.cool-inspiration .discovery-section .inspiration-body{
+  grid-template-rows:auto auto 1fr;align-content:start;
+}
+body.cool-inspiration .discovery-section .inspiration-body>.inspiration-links{align-self:end}
+@media(min-width:781px){
+  body.cool-inspiration .discovery-section .inspiration-grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:26px;row-gap:32px;align-items:stretch;
+  }
+  body.cool-inspiration .discovery-section .inspiration-card{margin-bottom:0}
 }
