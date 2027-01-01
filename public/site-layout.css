@@ -197,11 +197,7 @@ html:has(#quick-dialog[open]),html:has(#quick-dialog[open]) body{
   display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,30px);
 }
 .home-discovery .inspiration-card{grid-column:span 2}
-@media(min-width:901px){
-  .home-discovery .inspiration-grid:has(#qingyu:not([hidden])):has(#winter:not([hidden])) :is(#qingyu,#winter){
-    grid-column:span 3;
-  }
-}
+
 .home-discovery .inspiration-card .inspiration-secondary{display:none}
 .home-discovery .inspiration-cover{min-height:0;aspect-ratio:1.7}
 @media(max-width:900px){
